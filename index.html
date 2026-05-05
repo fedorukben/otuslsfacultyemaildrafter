@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SLS Faculty Email Generator — Teaching and Learning Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:        #1a1a1a;
+    --ink-soft:   #2c2c2c;
+    --paper:      #f4f1ea;
+    --paper-warm: #ede8dc;
+    --rule:       #c9c2b3;
+    --accent:     #8c1d40;        /* Ontario Tech-ish deep crimson */
+    --accent-ink: #6b1530;
+    --gold:       #b8943a;
+    --soft-gold:  #f7f0dc;
+    --shadow:     0 1px 0 rgba(26,26,26,0.04), 0 12px 28px -18px rgba(26,26,26,0.18);
+    --radius:     2px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(184, 148, 58, 0.08), transparent 40%),
+      radial-gradient(circle at 88% 90%, rgba(140, 29, 64, 0.06), transparent 45%);
+    background-attachment: fixed;
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.5;
+    font-size: 15px;
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead {
+    border-bottom: 1px solid var(--ink);
+    padding: 28px 0 20px;
+    margin-bottom: 36px;
+    position: relative;
+  }
+  .masthead::before {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    border-bottom: 1px solid var(--ink);
+  }
+  .masthead-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  .brand em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .masthead-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+    text-align: right;
+  }
+  .masthead-meta span { display: block; }
+
+  /* ---------- Layout ---------- */
+  .layout {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 48px;
+  }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  /* ---------- Section headings ---------- */
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--ink-soft);
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--ink);
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .section-label .num {
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  h2.section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    margin: 0 0 4px;
+  }
+  .section-blurb {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 0 0 20px;
+    font-style: italic;
+  }
+
+  /* ---------- Field groups ---------- */
+  .field-block { margin-bottom: 28px; }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 540px) { .field-row { grid-template-columns: 1fr; } }
+  .field-row.three { grid-template-columns: 1fr; }
+
+  label.field {
+    display: block;
+    margin-bottom: 14px;
+  }
+  label.field > .lbl {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-bottom: 6px;
+    color: var(--ink-soft);
+  }
+  input[type="text"], input[type="url"], input[type="date"], input[type="time"], select, textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--ink);
+    padding: 8px 2px 8px;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    border-radius: 0;
+    transition: border-color 0.18s ease;
+  }
+  input[type="text"]:focus, input[type="url"]:focus, input[type="date"]:focus, input[type="time"]:focus, select:focus, textarea:focus {
+    outline: none;
+    border-bottom-color: var(--accent);
+    background: rgba(184, 148, 58, 0.06);
+  }
+  textarea { resize: vertical; min-height: 80px; }
+
+  /* ---------- Toggles ---------- */
+  .toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    user-select: none;
+  }
+  .toggle:hover { border-color: var(--ink); }
+  .toggle.active {
+    background: #fff;
+    border-color: var(--ink);
+    border-left: 3px solid var(--accent);
+    padding-left: 14px;
+  }
+  .toggle.locked { cursor: not-allowed; opacity: 0.92; }
+
+  .toggle .check {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--ink);
+    background: #fff;
+    flex-shrink: 0;
+    margin-top: 2px;
+    position: relative;
+    transition: all 0.18s ease;
+  }
+  .toggle.active .check {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .toggle.active .check::after {
+    content: "";
+    position: absolute;
+    left: 4px; top: 0px;
+    width: 6px; height: 11px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .toggle .body { flex: 1; }
+  .toggle .title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 1.2;
+    margin: 0;
+  }
+  .toggle .desc {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+    font-style: italic;
+  }
+  .toggle .lock-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    margin-top: 4px;
+    display: inline-block;
+  }
+
+  /* ---------- Sub-options (radio + actions) ---------- */
+  .sub-panel {
+    margin-top: 8px;
+    margin-bottom: 18px;
+    margin-left: 32px;
+    padding: 16px 18px;
+    background: #fff;
+    border-left: 2px solid var(--gold);
+    display: none;
+  }
+  .sub-panel.show { display: block; animation: slideIn 0.22s ease; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .sub-panel .sub-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+  }
+
+  .radio-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .radio-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.15s ease;
+  }
+  .radio-pill:hover { border-color: var(--ink); }
+  .radio-pill input { display: none; }
+  .radio-pill .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    flex-shrink: 0;
+  }
+  .radio-pill.checked {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .radio-pill.checked .dot {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  /* ---------- Session list ---------- */
+  .session-list { margin-top: 14px; }
+  .session-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 12px;
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  .session-row .info { line-height: 1.35; }
+  .session-row .topic { font-weight: 500; }
+  .session-row .meta { color: var(--ink-soft); font-size: 12px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.04em; }
+  .session-row .remove {
+    background: none;
+    border: 1px solid var(--rule);
+    cursor: pointer;
+    width: 26px; height: 26px;
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1;
+    transition: all 0.15s ease;
+  }
+  .session-row .remove:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .add-session-btn {
+    margin-top: 10px;
+    padding: 8px 14px;
+    background: transparent;
+    border: 1px dashed var(--ink-soft);
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+    transition: all 0.15s ease;
+  }
+  .add-session-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+    border-style: solid;
+  }
+
+  /* ---------- Tipsheet titles list ---------- */
+  .tipsheet-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .tipsheet-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+  }
+  .tipsheet-item input {
+    border-bottom: 1px dotted var(--rule);
+    padding: 4px 2px;
+    font-size: 14px;
+  }
+  .tipsheet-item .remove-tip {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--ink-soft);
+    font-size: 18px;
+    line-height: 1;
+    padding: 0 6px;
+  }
+  .tipsheet-item .remove-tip:hover { color: var(--accent); }
+
+  /* ---------- Submit ---------- */
+  .submit-row {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--ink);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 14px 28px;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 16px;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-primary::after {
+    content: " →";
+    transition: transform 0.18s ease;
+    display: inline-block;
+  }
+  .btn-primary:hover::after { transform: translateX(3px); }
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid var(--ink);
+    padding: 13px 22px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    cursor: pointer;
+    color: var(--ink);
+    transition: all 0.15s ease;
+  }
+  .btn-secondary:hover { background: var(--ink); color: var(--paper); }
+
+  /* ---------- Output panel ---------- */
+  .output-panel {
+    background: #fff;
+    border: 1px solid var(--ink);
+    box-shadow: var(--shadow);
+    padding: 28px 32px;
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+  }
+  @media (max-width: 960px) { .output-panel { position: static; max-height: none; } }
+
+  .output-panel .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--ink-soft);
+  }
+  .output-panel .empty-state .glyph {
+    font-family: 'Fraunces', serif;
+    font-size: 64px;
+    color: var(--rule);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .output-panel .empty-state p {
+    font-style: italic;
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .output-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--ink);
+    margin-bottom: 20px;
+    gap: 0;
+  }
+  .output-tab {
+    padding: 10px 16px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    cursor: pointer;
+    color: var(--ink-soft);
+    margin-bottom: -1px;
+    transition: all 0.15s ease;
+  }
+  .output-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .output-tab:hover { color: var(--ink); }
+
+  .email-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    color: var(--ink-soft);
+  }
+  .email-meta .row { display: flex; gap: 8px; margin-bottom: 4px; }
+  .email-meta .key { color: var(--ink); font-weight: 500; min-width: 64px; }
+
+  .email-body {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 14.5px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    color: var(--ink);
+  }
+  .email-body strong { font-weight: 600; }
+  .email-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  .email-body ul { padding-left: 22px; margin: 8px 0; }
+  .email-body li { margin-bottom: 4px; }
+
+  .copy-actions {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .copy-btn {
+    padding: 8px 14px;
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .copy-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .copy-btn.success { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
+  /* ---------- Modal ---------- */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 26, 26, 0.55);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(2px);
+  }
+  .modal-backdrop.show { display: flex; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal {
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    max-width: 480px;
+    width: 100%;
+    padding: 32px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+  }
+  .modal::before {
+    content: "";
+    position: absolute;
+    top: 6px; left: 6px; right: 6px; bottom: 6px;
+    border: 1px solid var(--rule);
+    pointer-events: none;
+  }
+  .modal h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 22px;
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+  }
+  .modal .modal-blurb {
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 0 0 20px;
+  }
+  .modal .modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 24px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--paper-warm); }
+  ::-webkit-scrollbar-thumb { background: var(--rule); border: 2px solid var(--paper-warm); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
+
+  /* Decorative ornament */
+  .ornament {
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    color: var(--gold);
+    margin: 8px 0 20px;
+    font-size: 18px;
+    letter-spacing: 0.4em;
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">Faculty Email <em>Composer</em></div>
+    <div class="masthead-meta">
+      <span>Student Learning Support</span>
+      <span>Teaching &amp; Learning Centre · Ontario Tech</span>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- =================== INPUT COLUMN =================== -->
+  <section class="input-col">
+
+    <!-- ---------- 01 Recipient ---------- -->
+    <div class="field-block">
+      <div class="section-label">
+        <span>Recipient &amp; Course</span>
+        <span class="num">01</span>
+      </div>
+      <h2 class="section-title">Who is this email for?</h2>
+      <p class="section-blurb">The course details that personalize the message.</p>
+
+      <label class="field">
+        <span class="lbl">Instructor's name</span>
+        <input type="text" id="instructorName" placeholder="e.g., Dr. Smith">
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="lbl">Course code</span>
+          <input type="text" id="courseCode" placeholder="MATH 1010U">
+        </label>
+        <label class="field">
+          <span class="lbl">Course title</span>
+          <input type="text" id="courseTitle" placeholder="Calculus I">
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="lbl">Sender's name (signature)</span>
+        <input type="text" id="senderName" placeholder="Your name" value="">
+      </label>
+    </div>
+
+    <!-- ---------- 02 Services ---------- -->
+    <div class="field-block">
+      <div class="section-label">
+        <span>Services to Include</span>
+        <span class="num">02</span>
+      </div>
+      <h2 class="section-title">What's available this term?</h2>
+      <p class="section-blurb">Toggle services on. Each one expands with the relevant details.</p>
+
+      <!-- 1:1 Appointments (always on) -->
+      <div class="toggle active locked" data-service="appointments">
+        <div class="check"></div>
+        <div class="body">
+          <div class="title">1:1 Appointments</div>
+          <div class="desc">45-minute bookings with a Math Specialist or Peer Tutor via QuadC.</div>
+          <span class="lock-tag">↳ Always included</span>
+        </div>
+      </div>
+
+      <!-- Math Study Hall -->
+      <div class="toggle" data-service="studyhall">
+        <div class="check"></div>
+        <div class="body">
+          <div class="title">Math Study Hall</div>
+          <div class="desc">Drop-in space for live questions, in person and online.</div>
+        </div>
+      </div>
+      <div class="sub-panel" id="studyhall-panel">
+        <div class="sub-label">Coverage</div>
+        <div class="radio-row" id="studyhall-radios">
+          <label class="radio-pill" data-val="calculus"><span class="dot"></span>Calculus only</label>
+          <label class="radio-pill" data-val="all"><span class="dot"></span>All Math &amp; Stats</label>
+        </div>
+      </div>
+
+      <!-- Workshops -->
+      <div class="toggle" data-service="workshops">
+        <div class="check"></div>
+        <div class="body">
+          <div class="title">Workshops</div>
+          <div class="desc">60-minute concept reviews led by Math Specialists.</div>
+        </div>
+      </div>
+      <div class="sub-panel" id="workshops-panel">
+        <div class="sub-label">Workshop type</div>
+        <div class="radio-row" id="workshops-radios">
+          <label class="radio-pill" data-val="weekly"><span class="dot"></span>Weekly Topics</label>
+          <label class="radio-pill" data-val="biweekly"><span class="dot"></span>Biweekly Topics</label>
+          <label class="radio-pill" data-val="midterm"><span class="dot"></span>Midterm/Exam Reviews</label>
+        </div>
+        <div class="session-list" id="workshops-sessions"></div>
+        <button type="button" class="add-session-btn" data-target="workshops">＋ Add session</button>
+      </div>
+
+      <!-- Get Ready -->
+      <div class="toggle" data-service="getready">
+        <div class="check"></div>
+        <div class="body">
+          <div class="title">Get Ready Sessions</div>
+          <div class="desc">Sessions to prepare students for upcoming course content.</div>
+        </div>
+      </div>
+      <div class="sub-panel" id="getready-panel">
+        <div class="sub-label">Scheduled sessions</div>
+        <div class="session-list" id="getready-sessions"></div>
+        <button type="button" class="add-session-btn" data-target="getready">＋ Add session</button>
+      </div>
+
+      <!-- Catch-Up -->
+      <div class="toggle" data-service="catchup">
+        <div class="check"></div>
+        <div class="body">
+          <div class="title">Catch-Up Sessions</div>
+          <div class="desc">2-hour reviews to help students recover momentum on key topics.</div>
+        </div>
+      </div>
+      <div class="sub-panel" id="catchup-panel">
+        <div class="sub-label">Scheduled sessions</div>
+        <div class="session-list" id="catchup-sessions"></div>
+        <button type="button" class="add-session-btn" data-target="catchup">＋ Add session</button>
+      </div>
+
+      <!-- Tipsheets -->
+      <div class="toggle" data-service="tipsheets">
+        <div class="check"></div>
+        <div class="body">
+          <div class="title">Tipsheets</div>
+          <div class="desc">Downloadable PDF concept summaries hosted on nool.</div>
+        </div>
+      </div>
+      <div class="sub-panel" id="tipsheets-panel">
+        <label class="field">
+          <span class="lbl">Link to tipsheets</span>
+          <input type="url" id="tipsheetsUrl" placeholder="https://nool.ontariotechu.ca/...">
+        </label>
+        <div class="sub-label" style="margin-top:14px;">Tipsheet titles</div>
+        <div class="tipsheet-list" id="tipsheet-titles"></div>
+        <button type="button" class="add-session-btn" id="add-tipsheet-btn" style="margin-top: 10px;">＋ Add tipsheet title</button>
+      </div>
+    </div>
+
+    <div class="submit-row">
+      <button type="button" class="btn-primary" id="generateBtn">Compose Email</button>
+      <button type="button" class="btn-secondary" id="resetBtn">Reset</button>
+    </div>
+  </section>
+
+  <!-- =================== OUTPUT COLUMN =================== -->
+  <aside class="output-panel" id="outputPanel">
+    <div class="empty-state" id="emptyState">
+      <div class="glyph">✦</div>
+      <p>Fill in the details on the left and select services to include.<br>The composed email will appear here.</p>
+    </div>
+
+    <div id="outputContent" style="display:none;">
+      <div class="output-tabs">
+        <button class="output-tab active" data-tab="email">Email</button>
+        <button class="output-tab" data-tab="canvas">Canvas / Page</button>
+      </div>
+
+      <div class="copy-actions">
+        <button class="copy-btn" id="copyTextBtn">Copy as text</button>
+        <button class="copy-btn" id="copyHtmlBtn">Copy as HTML</button>
+        <button class="copy-btn" id="openMailBtn">Open in mail app</button>
+      </div>
+
+      <div id="emailView">
+        <div class="email-meta" id="emailMeta"></div>
+        <div class="email-body" id="emailBody"></div>
+      </div>
+
+      <div id="canvasView" style="display:none;">
+        <div class="email-body" id="canvasBody"></div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- =================== Modal =================== -->
+<div class="modal-backdrop" id="sessionModal">
+  <div class="modal">
+    <h3 id="modalTitle">Add session</h3>
+    <p class="modal-blurb">Provide the details — they'll be added to the email as a bullet.</p>
+
+    <label class="field">
+      <span class="lbl">Topic / title</span>
+      <input type="text" id="modalTopic" placeholder="e.g., Limits & Continuity">
+    </label>
+
+    <div class="field-row">
+      <label class="field">
+        <span class="lbl">Date</span>
+        <input type="date" id="modalDate">
+      </label>
+      <label class="field">
+        <span class="lbl">Time</span>
+        <input type="time" id="modalTime">
+      </label>
+    </div>
+
+    <label class="field">
+      <span class="lbl">Format</span>
+      <select id="modalFormat">
+        <option value="In-Person">In-Person</option>
+        <option value="Online">Online</option>
+        <option value="Hybrid">Hybrid</option>
+      </select>
+    </label>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" id="modalCancel">Cancel</button>
+      <button type="button" class="btn-primary" id="modalSave" style="padding: 10px 20px; font-size: 14px;">Add session</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   STATE
+============================================================ */
+const state = {
+  services: {
+    appointments: true, // locked on
+    studyhall: false,
+    workshops: false,
+    getready: false,
+    catchup: false,
+    tipsheets: false,
+  },
+  studyhallType: null,         // 'calculus' | 'all'
+  workshopsType: null,         // 'weekly' | 'biweekly' | 'midterm'
+  sessions: {
+    workshops: [],
+    getready: [],
+    catchup: [],
+  },
+  tipsheetsUrl: '',
+  tipsheetTitles: [''],
+};
+
+let modalTarget = null; // 'workshops' | 'getready' | 'catchup'
+
+/* ============================================================
+   TOGGLE BEHAVIOUR
+============================================================ */
+document.querySelectorAll('.toggle').forEach(toggle => {
+  toggle.addEventListener('click', () => {
+    if (toggle.classList.contains('locked')) return;
+    const svc = toggle.dataset.service;
+    state.services[svc] = !state.services[svc];
+    toggle.classList.toggle('active', state.services[svc]);
+
+    const panel = document.getElementById(svc + '-panel');
+    if (panel) panel.classList.toggle('show', state.services[svc]);
+
+    render();
+  });
+});
+
+/* ============================================================
+   RADIO PILLS
+============================================================ */
+function bindRadioGroup(containerId, stateKey) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.querySelectorAll('.radio-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      container.querySelectorAll('.radio-pill').forEach(p => p.classList.remove('checked'));
+      pill.classList.add('checked');
+      state[stateKey] = pill.dataset.val;
+      render();
+    });
+  });
+}
+bindRadioGroup('studyhall-radios', 'studyhallType');
+bindRadioGroup('workshops-radios', 'workshopsType');
+
+/* ============================================================
+   SESSION MODAL
+============================================================ */
+const modal = document.getElementById('sessionModal');
+const modalTitle = document.getElementById('modalTitle');
+
+document.querySelectorAll('.add-session-btn[data-target]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    modalTarget = btn.dataset.target;
+    const labels = { workshops: 'workshop', getready: 'Get Ready session', catchup: 'Catch-Up session' };
+    modalTitle.textContent = 'Add ' + labels[modalTarget];
+    document.getElementById('modalTopic').value = '';
+    document.getElementById('modalDate').value = '';
+    document.getElementById('modalTime').value = '';
+    document.getElementById('modalFormat').value = 'In-Person';
+    modal.classList.add('show');
+    setTimeout(() => document.getElementById('modalTopic').focus(), 50);
+  });
+});
+
+document.getElementById('modalCancel').addEventListener('click', () => modal.classList.remove('show'));
+modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('show'); });
+
+document.getElementById('modalSave').addEventListener('click', () => {
+  const topic = document.getElementById('modalTopic').value.trim();
+  const date = document.getElementById('modalDate').value;
+  const time = document.getElementById('modalTime').value;
+  const format = document.getElementById('modalFormat').value;
+  if (!topic) {
+    document.getElementById('modalTopic').style.borderBottomColor = 'var(--accent)';
+    return;
+  }
+  state.sessions[modalTarget].push({ topic, date, time, format });
+  modal.classList.remove('show');
+  renderSessions(modalTarget);
+  render();
+});
+
+function renderSessions(target) {
+  const list = document.getElementById(target + '-sessions');
+  list.innerHTML = '';
+  state.sessions[target].forEach((s, idx) => {
+    const row = document.createElement('div');
+    row.className = 'session-row';
+    row.innerHTML = `
+      <div class="info">
+        <div class="topic">${escapeHtml(s.topic)}</div>
+        <div class="meta">${formatSessionMeta(s)}</div>
+      </div>
+      <button class="remove" title="Remove">×</button>
+    `;
+    row.querySelector('.remove').addEventListener('click', () => {
+      state.sessions[target].splice(idx, 1);
+      renderSessions(target);
+      render();
+    });
+    list.appendChild(row);
+  });
+}
+
+function formatSessionMeta(s) {
+  const parts = [];
+  if (s.date) parts.push(formatDate(s.date));
+  if (s.time) parts.push(formatTime(s.time));
+  if (s.format) parts.push(s.format);
+  return parts.join(' · ');
+}
+
+function formatDate(iso) {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  return dt.toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+function formatTime(t) {
+  if (!t) return '';
+  const [h, m] = t.split(':').map(Number);
+  const period = h >= 12 ? 'p.m.' : 'a.m.';
+  const hr12 = h % 12 || 12;
+  return `${hr12}:${m.toString().padStart(2, '0')} ${period}`;
+}
+
+/* ============================================================
+   TIPSHEET TITLES
+============================================================ */
+function renderTipsheetTitles() {
+  const list = document.getElementById('tipsheet-titles');
+  list.innerHTML = '';
+  state.tipsheetTitles.forEach((t, idx) => {
+    const item = document.createElement('div');
+    item.className = 'tipsheet-item';
+    item.innerHTML = `
+      <input type="text" placeholder="e.g., Limits, Derivatives, Integration by Parts" value="${escapeAttr(t)}">
+      <button class="remove-tip" title="Remove">×</button>
+    `;
+    const input = item.querySelector('input');
+    input.addEventListener('input', () => {
+      state.tipsheetTitles[idx] = input.value;
+      render();
+    });
+    item.querySelector('.remove-tip').addEventListener('click', () => {
+      state.tipsheetTitles.splice(idx, 1);
+      if (state.tipsheetTitles.length === 0) state.tipsheetTitles.push('');
+      renderTipsheetTitles();
+      render();
+    });
+    list.appendChild(item);
+  });
+}
+renderTipsheetTitles();
+
+document.getElementById('add-tipsheet-btn').addEventListener('click', () => {
+  state.tipsheetTitles.push('');
+  renderTipsheetTitles();
+  render();
+});
+
+document.getElementById('tipsheetsUrl').addEventListener('input', (e) => {
+  state.tipsheetsUrl = e.target.value;
+  render();
+});
+
+/* ============================================================
+   FIELD INPUT BINDING
+============================================================ */
+['instructorName', 'courseCode', 'courseTitle', 'senderName'].forEach(id => {
+  document.getElementById(id).addEventListener('input', render);
+});
+
+/* ============================================================
+   GENERATE & TABS
+============================================================ */
+document.getElementById('generateBtn').addEventListener('click', () => {
+  document.getElementById('emptyState').style.display = 'none';
+  document.getElementById('outputContent').style.display = 'block';
+  render();
+  // Smooth-scroll on mobile
+  if (window.innerWidth < 960) {
+    document.getElementById('outputPanel').scrollIntoView({ behavior: 'smooth' });
+  }
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (!confirm('Reset all fields?')) return;
+  location.reload();
+});
+
+document.querySelectorAll('.output-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.output-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const which = tab.dataset.tab;
+    document.getElementById('emailView').style.display = which === 'email' ? 'block' : 'none';
+    document.getElementById('canvasView').style.display = which === 'canvas' ? 'block' : 'none';
+  });
+});
+
+/* ============================================================
+   COPY / MAIL ACTIONS
+============================================================ */
+document.getElementById('copyTextBtn').addEventListener('click', async (e) => {
+  const which = document.querySelector('.output-tab.active').dataset.tab;
+  const text = which === 'email' ? buildEmailPlainText() : buildCanvasPlainText();
+  try {
+    await navigator.clipboard.writeText(text);
+    flashSuccess(e.target, 'Copied');
+  } catch { alert('Copy failed.'); }
+});
+
+document.getElementById('copyHtmlBtn').addEventListener('click', async (e) => {
+  const which = document.querySelector('.output-tab.active').dataset.tab;
+  const html = which === 'email' ? buildEmailHtml() : buildCanvasHtml();
+  try {
+    if (window.ClipboardItem) {
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([which === 'email' ? buildEmailPlainText() : buildCanvasPlainText()], { type: 'text/plain' }),
+        }),
+      ]);
+    } else {
+      await navigator.clipboard.writeText(html);
+    }
+    flashSuccess(e.target, 'Copied HTML');
+  } catch { alert('Copy failed.'); }
+});
+
+document.getElementById('openMailBtn').addEventListener('click', () => {
+  const subject = encodeURIComponent(buildSubject());
+  const body = encodeURIComponent(buildEmailPlainText());
+  window.location.href = `mailto:?subject=${subject}&body=${body}`;
+});
+
+function flashSuccess(btn, msg) {
+  const orig = btn.textContent;
+  btn.textContent = '✓ ' + msg;
+  btn.classList.add('success');
+  setTimeout(() => {
+    btn.textContent = orig;
+    btn.classList.remove('success');
+  }, 1600);
+}
+
+/* ============================================================
+   EMAIL CONTENT BUILDERS
+============================================================ */
+function buildSubject() {
+  const code = document.getElementById('courseCode').value.trim() || '[Course]';
+  return `Student Learning Support — ${code} this term`;
+}
+
+function buildGreeting() {
+  const name = document.getElementById('instructorName').value.trim();
+  return name ? `Dear ${name},` : 'Dear [Instructor name],';
+}
+
+function buildSignature() {
+  const sender = document.getElementById('senderName').value.trim();
+  if (sender) return `Best regards,\n${sender}\nStudent Learning Support · Teaching and Learning Centre\nOntario Tech University`;
+  return `Best regards,\nStudent Learning Support · Teaching and Learning Centre\nOntario Tech University`;
+}
+
+/* ---- Build the body sections (returns array of {heading, lines}) ---- */
+function buildBodySections() {
+  const sections = [];
+  const courseCode = document.getElementById('courseCode').value.trim() || '[Course code]';
+  const courseTitle = document.getElementById('courseTitle').value.trim() || '[Course title]';
+
+  // Intro
+  sections.push({
+    type: 'intro',
+    text: `I hope the start of term is going well. I'm writing on behalf of Student Learning Support at the Teaching and Learning Centre to share the math support services available to students in ${courseCode} (${courseTitle}) this term. We'd be grateful if you could share these with your class — either as a Canvas announcement or on a designated Student Learning Support page in your course shell. A draft version suitable for that purpose is included below.`,
+  });
+
+  // 1:1 Appointments — always
+  sections.push({
+    type: 'service',
+    heading: '1:1 Appointments',
+    paras: [
+      `1:1 appointments are 45 minutes in length and can be booked with either a Math Specialist (Olga or Ben) or a Peer Tutor up to one week in advance through QuadC. If students have any difficulty booking, they can email studentlearning@ontariotechu.ca for assistance.`
+    ],
+  });
+
+  // Math Study Hall
+  if (state.services.studyhall) {
+    const scope = state.studyhallType === 'all'
+      ? `It is staffed by both Math Specialists and Peer Tutors and is open to students across all undergraduate mathematics and statistics courses (note that some restricted hours are open to calculus only — full details on the schedule).`
+      : state.studyhallType === 'calculus'
+      ? `These hours are open to calculus students, as our Peer Tutors are trained specifically in calculus content.`
+      : `Hours are split between calculus-only sessions (staffed by Peer Tutors trained in calculus) and broader sessions open to all math and stats courses.`;
+    sections.push({
+      type: 'service',
+      heading: 'Math Study Hall',
+      paras: [
+        `<a href="https://docs.google.com/document/d/1YHSMZhqHEi8SF8olqFK5KPc7ZJN9L_SrtkQ-Y_4uUtY/edit?tab=t.0#heading=h.sdbfi6jtttmr">Math Study Hall</a> is a drop-in space where a Math Specialist or Peer Tutor is present to answer questions. It runs in person on the second floor of Shawenjigewining Hall (SHA 229), with live online options also available via <a href="https://meet.google.com/swg-jtoe-xri">Google Meet</a>. ${scope} The schedule is available <a href="https://docs.google.com/document/d/1YHSMZhqHEi8SF8olqFK5KPc7ZJN9L_SrtkQ-Y_4uUtY/edit?tab=t.0">here</a> and is modified during Reading Week and the exam period.`
+      ],
+    });
+  }
+
+  // Workshops
+  if (state.services.workshops) {
+    let cadence = '';
+    if (state.workshopsType === 'weekly') cadence = 'Workshops are offered weekly';
+    else if (state.workshopsType === 'biweekly') cadence = 'Workshops are offered biweekly';
+    else if (state.workshopsType === 'midterm') cadence = 'Targeted midterm and exam review workshops are offered';
+    else cadence = 'Workshops are offered';
+
+    const sec = {
+      type: 'service',
+      heading: 'Workshops',
+      paras: [
+        `Workshops are typically 60 minutes long and review key concepts from your course. Students are encouraged to come ready to practice — time is given for them to try problems as we work through material. ${cadence} by Math Specialists, with multiple times to accommodate different schedules. Final exam workshops will be scheduled once the university's final exam schedule is released. Students can register through <a href="https://ontariotech.quadc.io/search/scheduler?academicSupportWorkshops=true&courses=MATH-1010U&page=1">QuadC</a>.`
+      ],
+    };
+    if (state.sessions.workshops.length) {
+      sec.list = state.sessions.workshops.map(formatSessionLine);
+      sec.listIntro = 'Currently scheduled workshops:';
+    }
+    sections.push(sec);
+  }
+
+  // Get Ready
+  if (state.services.getready) {
+    const sec = {
+      type: 'service',
+      heading: 'Get Ready Sessions',
+      paras: [
+        `Get Ready sessions help students prepare for upcoming course content before it is introduced in lecture. They are an opportunity to build foundational comfort with key topics ahead of time.`
+      ],
+    };
+    if (state.sessions.getready.length) {
+      sec.list = state.sessions.getready.map(formatSessionLine);
+      sec.listIntro = 'Scheduled sessions:';
+    }
+    sections.push(sec);
+  }
+
+  // Catch-Up
+  if (state.services.catchup) {
+    const sec = {
+      type: 'service',
+      heading: 'Catch-Up Sessions',
+      paras: [
+        `Catch-Up Sessions are 2-hour sessions designed for students who feel they're falling behind. They review recent course content and give students supported practice time. Catch-Up Sessions can be booked through <a href="https://ontariotech.quadc.io/search/scheduler?academicSupportWorkshops=true&courses=MATH-1020U&page=1">QuadC</a>; space is limited, so early booking is encouraged.`
+      ],
+    };
+    if (state.sessions.catchup.length) {
+      sec.list = state.sessions.catchup.map(formatSessionLine);
+      sec.listIntro = 'Scheduled sessions:';
+    }
+    sections.push(sec);
+  }
+
+  // Tipsheets
+  if (state.services.tipsheets) {
+    const url = state.tipsheetsUrl || 'https://nool.ontariotechu.ca/mathematics/tipsheets.php';
+    const titles = state.tipsheetTitles.map(t => t.trim()).filter(Boolean);
+    const sec = {
+      type: 'service',
+      heading: 'Tipsheets',
+      paras: [
+        `Tipsheets are downloadable PDF documents that summarize key concepts, common mistakes, and problem-solving strategies. They're available anytime on <a href="${escapeAttr(url)}">nool</a>, making them a useful resource when students need help outside regular service hours.`
+      ],
+    };
+    if (titles.length) {
+      sec.list = titles;
+      sec.listIntro = 'Tipsheets relevant to your course:';
+    }
+    sections.push(sec);
+  }
+
+  // Closing
+  sections.push({
+    type: 'closing',
+    text: `Please don't hesitate to reach out if you have questions, or if there's anything specific you'd like us to highlight for your students. We're glad to tailor our support to what works best for your course.`,
+  });
+
+  return sections;
+}
+
+function formatSessionLine(s) {
+  const parts = [];
+  if (s.topic) parts.push(`<strong>${escapeHtml(s.topic)}</strong>`);
+  const meta = [];
+  if (s.date) meta.push(formatDate(s.date));
+  if (s.time) meta.push(formatTime(s.time));
+  if (s.format) meta.push(s.format);
+  if (meta.length) parts.push(meta.join(' · '));
+  return parts.join(' — ');
+}
+
+function formatSessionLinePlain(s) {
+  const parts = [];
+  if (s.topic) parts.push(s.topic);
+  const meta = [];
+  if (s.date) meta.push(formatDate(s.date));
+  if (s.time) meta.push(formatTime(s.time));
+  if (s.format) meta.push(s.format);
+  if (meta.length) parts.push(meta.join(' · '));
+  return parts.join(' — ');
+}
+
+/* ---- HTML rendering for the email preview ---- */
+function buildEmailHtml() {
+  const sections = buildBodySections();
+  let html = `<p>${escapeHtml(buildGreeting())}</p>`;
+  sections.forEach(sec => {
+    if (sec.type === 'intro' || sec.type === 'closing') {
+      html += `<p>${sec.text}</p>`;
+    } else if (sec.type === 'service') {
+      html += `<p><strong>${escapeHtml(sec.heading)}</strong></p>`;
+      sec.paras.forEach(p => html += `<p>${p}</p>`);
+      if (sec.list) {
+        if (sec.listIntro) html += `<p>${sec.listIntro}</p>`;
+        html += '<ul>';
+        sec.list.forEach(li => html += `<li>${stripStrongOnly(li) ? li : escapeHtml(li)}</li>`);
+        html += '</ul>';
+      }
+    }
+  });
+  html += `<p>${escapeHtml(buildSignature()).replace(/\n/g, '<br>')}</p>`;
+  return html;
+}
+
+/* The Canvas / Page version: similar, but framed as student-facing announcement */
+function buildCanvasHtml() {
+  const courseCode = document.getElementById('courseCode').value.trim() || '[Course code]';
+  let html = `<h2>Math Support for ${escapeHtml(courseCode)}</h2>`;
+  html += `<p>The Student Learning Support team at the Teaching and Learning Centre offers a number of <a href="https://tlc.ontariotechu.ca/student-learning-support/index.php?utm_medium=short-url&utm_source=mixed&utm_campaign=studentlearning">services</a> to help you succeed this term. Below is a summary of what's available to you in this course.</p>`;
+
+  const sections = buildBodySections().filter(s => s.type === 'service');
+  sections.forEach(sec => {
+    html += `<h3>${escapeHtml(sec.heading)}</h3>`;
+    sec.paras.forEach(p => {
+      // Re-frame "your course" → "this course" for student audience
+      html += `<p>${p.replace(/your course/gi, 'this course')}</p>`;
+    });
+    if (sec.list) {
+      if (sec.listIntro) html += `<p>${sec.listIntro}</p>`;
+      html += '<ul>';
+      sec.list.forEach(li => html += `<li>${stripStrongOnly(li) ? li : escapeHtml(li)}</li>`);
+      html += '</ul>';
+    }
+  });
+  return html;
+}
+
+function buildEmailPlainText() {
+  const sections = buildBodySections();
+  let text = buildGreeting() + '\n\n';
+  sections.forEach(sec => {
+    if (sec.type === 'intro' || sec.type === 'closing') {
+      text += stripHtml(sec.text) + '\n\n';
+    } else if (sec.type === 'service') {
+      text += sec.heading.toUpperCase() + '\n';
+      sec.paras.forEach(p => text += stripHtml(p) + '\n');
+      if (sec.list) {
+        if (sec.listIntro) text += '\n' + sec.listIntro + '\n';
+        sec.list.forEach(li => text += '  • ' + stripHtml(li) + '\n');
+      }
+      text += '\n';
+    }
+  });
+  text += buildSignature();
+  return text;
+}
+
+function buildCanvasPlainText() {
+  return stripHtml(buildCanvasHtml().replace(/<\/?(h2|h3|p|li|ul)[^>]*>/g, '\n')).replace(/\n{3,}/g, '\n\n').trim();
+}
+
+/* ============================================================
+   RENDER
+============================================================ */
+function render() {
+  // Email tab content
+  const meta = document.getElementById('emailMeta');
+  const code = document.getElementById('courseCode').value.trim() || '[Course code]';
+  meta.innerHTML = `
+    <div class="row"><span class="key">To:</span><span>${escapeHtml(document.getElementById('instructorName').value || '[Instructor]')}</span></div>
+    <div class="row"><span class="key">Subject:</span><span>${escapeHtml(buildSubject())}</span></div>
+  `;
+  document.getElementById('emailBody').innerHTML = buildEmailHtml();
+  document.getElementById('canvasBody').innerHTML = buildCanvasHtml();
+}
+
+/* ============================================================
+   UTILITIES
+============================================================ */
+function escapeHtml(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+function escapeAttr(s) {
+  return escapeHtml(s).replace(/"/g, '&quot;');
+}
+function stripHtml(s) {
+  return String(s || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
+}
+function stripStrongOnly(s) {
+  // Returns true if string contains pre-rendered HTML (already-escaped text won't have angle brackets)
+  return /<[^>]+>/.test(s);
+}
+
+// Initial render so the panel is ready
+render();
+</script>
+</body>
+</html>
