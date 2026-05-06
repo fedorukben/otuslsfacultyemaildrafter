@@ -622,6 +622,11 @@
       </div>
 
       <label class="field">
+        <span class="lbl">Term</span>
+        <input type="text" id="term" placeholder="e.g., Winter 2026">
+      </label>
+
+      <label class="field">
         <span class="lbl">Sender's name (signature)</span>
         <input type="text" id="senderName" placeholder="Your name" value="">
       </label>
@@ -790,8 +795,8 @@
     <label class="field">
       <span class="lbl">Format</span>
       <select id="modalFormat">
-        <option value="In-Person">In-Person</option>
         <option value="Online">Online</option>
+        <option value="In-Person">In-Person</option>
         <option value="Hybrid">Hybrid</option>
       </select>
     </label>
@@ -878,7 +883,7 @@ document.querySelectorAll('.add-session-btn[data-target]').forEach(btn => {
     document.getElementById('modalTopic').value = '';
     document.getElementById('modalDate').value = '';
     document.getElementById('modalTime').value = '';
-    document.getElementById('modalFormat').value = 'In-Person';
+    document.getElementById('modalFormat').value = 'Online';
     modal.classList.add('show');
     setTimeout(() => document.getElementById('modalTopic').focus(), 50);
   });
@@ -989,7 +994,7 @@ document.getElementById('tipsheetsUrl').addEventListener('input', (e) => {
 /* ============================================================
    FIELD INPUT BINDING
 ============================================================ */
-['instructorName', 'courseCode', 'courseTitle', 'senderName'].forEach(id => {
+['instructorName', 'courseCode', 'courseTitle', 'term', 'senderName'].forEach(id => {
   document.getElementById(id).addEventListener('input', render);
 });
 
@@ -1070,8 +1075,14 @@ function flashSuccess(btn, msg) {
 /* ============================================================
    EMAIL CONTENT BUILDERS
 ============================================================ */
+function getEmailTerm() {
+  return document.getElementById('term').value.trim();
+}
+
 function buildSubject() {
   const code = document.getElementById('courseCode').value.trim() || '[Course]';
+  const term = getEmailTerm();
+  if (term) return `Student Learning Support — ${code} (${term})`;
   return `Student Learning Support — ${code} this term`;
 }
 
@@ -1091,11 +1102,13 @@ function buildBodySections() {
   const sections = [];
   const courseCode = document.getElementById('courseCode').value.trim() || '[Course code]';
   const courseTitle = document.getElementById('courseTitle').value.trim() || '[Course title]';
+  const term = getEmailTerm();
+  const termInBody = term ? ` for ${term}` : ' this term';
 
   // Intro
   sections.push({
     type: 'intro',
-    text: `I hope the start of term is going well. I'm writing on behalf of Student Learning Support at the Teaching and Learning Centre to share the math support services available to students in ${courseCode} (${courseTitle}) this term. We'd be grateful if you could share these with your class — either as a Canvas announcement or on a designated Student Learning Support page in your course shell. A draft version suitable for that purpose is included below.`,
+    text: `I hope the start of term is going well. I'm writing on behalf of Student Learning Support at the Teaching and Learning Centre to share the math support services available to students in ${courseCode} (${courseTitle})${termInBody}. We'd be grateful if you could share these with your class — either as a Canvas announcement or on a designated Student Learning Support page in your course shell. A draft version suitable for that purpose is included below.`,
   });
 
   // 1:1 Appointments — always
